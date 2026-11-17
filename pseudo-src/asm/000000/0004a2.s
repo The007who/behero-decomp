@@ -20,17 +20,22 @@ call 000bee ; wait NAND ready
 
 r1 = [7854] ; NF_Data
 r1 = r1 & 00ff
+
 r2 = [7854]
 r2 = r2 lsl 4
 r1 |= r2 lsl 4
+
 r4 = [7854]
 r4 = r4 & 00ff
+
 r2 = [7854]
 r2 = r2 lsl 4
 r4 |= r2 lsl 4
+
 r3 = [bp+03]
 [r3++] = r1
 [r3++] = r4
+
 pop r1, r4 from [sp]
 pop bp, bp from [sp]
 retf
